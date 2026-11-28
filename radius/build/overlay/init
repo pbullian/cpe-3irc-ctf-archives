@@ -1,0 +1,22 @@
+#!/bin/sh
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+exec </dev/ttyS0 >/dev/ttyS0 2>&1
+stty -echo
+export PATH=/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+echo '@@SEED'
+while read -r seed;do
+ case "$seed" in seed-*) printf '%s' "$seed">/dev/urandom; break;;esac
+done
+setup >/tmp/bootlog 2>&1
+if ! [ -s /run/campus-sshd.pid ];then echo '@@FAIL démarrage SSH';cat /tmp/bootlog /tmp/sshlog;fi
+echo '@@READY'
+# The serial interface accepts lab operations only.
+while read -r line;do
+ set -f
+ set -- $line
+ echo '@@BEGIN'
+ if [ "$#" -gt 0 ];then course "$@";fi
+ echo '@@END'
+done

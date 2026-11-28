@@ -1,0 +1,4 @@
+#!/bin/sh
+read -r server auth_port acct_port secret < /run/nas || exit 1
+out=$(printf 'Packet-Src-IP-Address = 192.0.2.1\nUser-Name = "%s"\nNAS-IP-Address = 192.0.2.1\nAcct-Status-Type = %s\nAcct-Session-Id = "%s"\n' "$1" "$2" "$3" | radclient -x -r 1 -t 2 "$server:$acct_port" acct "$secret" 2>&1)
+if echo "$out"|grep -q 'Received Accounting-Response'; then echo "Accounting-Response | $1 | $2 | $3" >> /tmp/trace; else echo "Aucun accusé de comptabilité | $2" >>/tmp/trace; fi

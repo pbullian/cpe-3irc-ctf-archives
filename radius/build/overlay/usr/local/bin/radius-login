@@ -1,0 +1,19 @@
+#!/bin/sh
+# PAM runs this NAS adapter after SSH receives a training credential.
+set -f
+read -r server auth_port acct_port secret < /run/nas || exit 1
+pass=$(tr -d '\000')
+case "$pass" in ''|*[!a-zA-Z0-9_.-]*) exit 1;; esac
+case "$PAM_USER" in lea|sam) ;; *) exit 1;; esac
+printf 'Access-Request | R1 -> %s:%s | %s\n' "$server" "$auth_port" "$PAM_USER" >> /tmp/trace
+reply=$(printf 'Packet-Src-IP-Address = 192.0.2.1\nUser-Name = "%s"\nUser-Password = "%s"\nNAS-IP-Address = 192.0.2.1\nMessage-Authenticator = 0x00\n' "$PAM_USER" "$pass" | radclient -x -r 1 -t 2 "$server:$auth_port" auth "$secret" 2>&1)
+if echo "$reply" | grep -q 'Received Access-Accept'; then
+ profile=$(echo "$reply" | sed -n 's/^[[:space:]]*Filter-Id = "\([^"]*\)".*/\1/p' | tail -1)
+ case "$profile" in lecture|admin) ;; *) exit 1;; esac
+ echo "$profile" > "/run/role-$PAM_USER"
+ echo "Access-Accept | $PAM_USER | Filter-Id = $profile" >>/tmp/trace
+ exit 0
+fi
+if echo "$reply" | grep -q 'Received Access-Reject'; then echo "Access-Reject | $PAM_USER" >> /tmp/trace
+else echo 'Aucune réponse RADIUS vérifiée | vérifier la cible, le client et le secret' >> /tmp/trace; fi
+exit 1

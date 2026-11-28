@@ -1,0 +1,13 @@
+#!/bin/sh
+ip link set lo up
+for host in 1 10 20; do ip addr add "192.0.2.$host/32" dev lo; done
+mkdir -p /run/sshd /dev/pts
+mount -t devpts devpts /dev/pts 2>/dev/null || :
+for who in lea sam; do
+ adduser -D "$who"
+ echo "$who:$(cat /proc/sys/kernel/random/uuid)" | chpasswd
+done
+printf 'Campus\n' >/tmp/banniere
+chmod 666 /tmp/banniere
+ssh-keygen -q -t ed25519 -N '' -f /run/atelier_hostkey
+/usr/sbin/sshd.pam -f /etc/ssh/sshd_lab -E /tmp/sshlog
