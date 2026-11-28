@@ -1,0 +1,38 @@
+3IRC · Enquête au bureau des archives
+
+Le 30 novembre 2026, un agent signale un refus de lecture. Une collègue affirme qu’un document a été remis à tort. Vous devez dire, preuves à l’appui, ce que vous pouvez confirmer, corriger ou laisser ouvert. Le numéro de lot identifie votre binôme. Toutes les heures sont en UTC.
+
+Avant de commencer
+Décompressez votre ZIP dans un dossier de travail. Gardez une copie intacte. Il vous faut un terminal avec OpenSSL (testé avec 3.0), ou un outil équivalent, et un lecteur de CSV (tableur, Python, etc.). Vérifiez avec openssl version. Les deux empreintes officielles sont sur la page de distribution donnée par l’enseignant. Elles portent sur les octets DER de la clé publique au format SubjectPublicKeyInfo. Demandez-les à l’enseignant si vous travaillez hors ligne.
+
+1 · Quelle consigne avait force le jour des faits ?
+Le dossier contient quatre textes originaux, leurs signatures détachées et deux clés publiques anonymisées. Seule la direction habilite les agents à lire un dossier. Dressez un tableau par document : empreinte du texte original, clé ayant validé la signature (ou aucune), autorité du signataire, période d’application et décision motivée. Conservez vos commandes et leurs sorties. N’ouvrez pas puis ne réenregistrez pas les originaux avec un éditeur avant vérification. Sur une copie, changez un caractère et refaites une vérification qui réussissait. Expliquez ce que vous avez appris.
+
+Coup de pouce facultatif, avec des noms à remplacer :
+  openssl pkey -pubin -in CLE.pem -outform DER -out cle.der
+  openssl dgst -sha256 cle.der
+  openssl dgst -sha256 -verify CLE.pem -signature PIECE.sig PIECE.txt
+  openssl dgst -sha256 PIECE.txt
+Les textes sont signés en ECDSA P-256 / SHA-256. Une clé fournie avec un fichier peut produire une vérification positive même si sa provenance est inadaptée. À quel renseignement externe vous fiez-vous ?
+
+2 · Que s’est-il passé ?
+Écrivez la règle applicable avec vos propres mots avant d’ouvrir un tableur. Les événements, l’identité et les droits sont dans des exports séparés. Dessinez les jointures puis contrôlez l’ensemble des requêtes. Vous pouvez demander à une IA de proposer du code pour les jointures. Conservez un exemple de jointure vérifiée à la main. Un champ manquant doit rester visible dans votre analyse.
+
+  acces.csv        Une décision du service par requête de lecture.
+  identite.csv     Session authentifiée, utilisateur et facteur supplémentaire observé.
+  annuaire.csv     Unité d’appartenance de chaque utilisateur pendant la période.
+  catalogue.csv    Unité et état du dossier pendant la période.
+  delegations.csv  Autorisations temporaires ; l’heure pertinente est celle de l’accès.
+  livraisons.csv   Reçus du serveur de fichiers. TERMINE + octets positifs = émission complète enregistrée côté serveur. ANNULE + zéro = annulation avant émission. Le journal couvre toutes les émissions de la période.
+
+Pour chaque requête, gardez une ligne avec identifiant, heure, décision attendue (accord / refus / indéterminé), décision observée et justification. Isolez les écarts à examiner ; citez également une autorisation inter-unités légitime. Pour une ligne indéterminée, expliquez quelle pièce demander au service d’identité. Présentez votre bilan chiffré, y compris les décisions conformes.
+
+3 · Y a-t-il eu divulgation ?
+Pour chaque accès accordé à tort, retrouvez son reçu. Distinguez ce que prouvent la décision, le nombre d’octets et l’identité de la personne qui aurait effectivement lu le fichier. Formulez une hypothèse concurrente. Avec quelle observation pourriez-vous départager les hypothèses ?
+Revenez sur une décision légitime couverte par une délégation. Conservez les mêmes attributs mais déplacez l’accès à l’instant précis où la délégation expire. Prédisez et justifiez la nouvelle décision ; précisez si une autre délégation pourrait changer votre conclusion.
+
+4 · Peut-on faire confiance à l’export ?
+L’inventaire du greffe lie six fichiers à leurs empreintes SHA-256. Vérifiez les six empreintes puis la signature ML-DSA-65 de scelles/inventaire.txt ; utilisez la deuxième empreinte officielle pour identifier la clé du greffe. La page de distribution propose un vérificateur hors ligne à télécharger, ainsi qu’une méthode Python. Changez une cellule CSV dans une copie. Prédisez séparément le résultat du contrôle de l’inventaire signé et celui de l’empreinte du CSV modifié ; réalisez les deux tests et expliquez la différence. Expliquez comment un export correctement signé peut contenir une session manquante.
+
+À remettre
+Votre tableau de vérification des politiques, votre analyse CSV couvrant chaque requête, et une note d’incident d’une page : faits avec identifiants et heures, incertitudes, une mesure corrective et un test de non-régression. Joignez une vérification positive, une négative et un relevé avant/après modification. En restitution, chacun doit pouvoir refaire une commande et expliquer une décision choisie par l’enseignant. Si vous utilisez une IA, choisissez une de ses propositions et indiquez comment vous l’avez vérifiée sur votre lot.

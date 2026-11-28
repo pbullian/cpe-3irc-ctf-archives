@@ -2,7 +2,9 @@
 
 **3IRC · Cryptographie et protocoles pour la sécurité informatique**
 
-[Ouvrir le CTF dans le navigateur](https://pbullian.github.io/cpe-3irc-ctf-archives/)
+**[Enquête en binôme avec OpenSSL, pièces signées et journaux à analyser](https://pbullian.github.io/cpe-3irc-ctf-archives/enquete/)**
+
+[Ouvrir la première activité guidée dans le navigateur](https://pbullian.github.io/cpe-3irc-ctf-archives/)
 
 Le 30 novembre 2026, le bureau des archives reçoit trois versions d’un règlement et une demande de restitution. En binôme, vous devez décider quelle politique appliquer, contrôler les accès enregistrés et remettre le bon pli à son destinataire.
 
