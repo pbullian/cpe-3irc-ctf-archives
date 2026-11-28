@@ -5,11 +5,14 @@ mount -t sysfs sysfs /sys
 exec </dev/ttyS0 >/dev/ttyS0 2>&1
 stty -echo
 export PATH=/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-echo '@@SEED'
-while read -r seed;do
- case "$seed" in seed-*) printf '%s' "$seed">/dev/urandom; break;;esac
-done
 setup >/tmp/bootlog 2>&1
+/usr/sbin/sshd.pam -V >/dev/null 2>&1
+radiusd -v >/dev/null 2>&1
+echo '@@SEED'
+while read -r seed host;do
+ case "$seed" in seed-*) printf '%s' "$seed">/dev/urandom; printf '%s' "$host" | base64 -d >/run/atelier_hostkey; chmod 600 /run/atelier_hostkey; break;;esac
+done
+/usr/sbin/sshd.pam -f /etc/ssh/sshd_lab -E /tmp/sshlog
 if ! [ -s /run/campus-sshd.pid ];then echo '@@FAIL démarrage SSH';cat /tmp/bootlog /tmp/sshlog;fi
 echo '@@READY'
 # The serial interface accepts lab operations only.

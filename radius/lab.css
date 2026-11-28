@@ -2,3 +2,5 @@
 
 output:not(:empty){display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#e2eee6;padding:9px 13px;border-left:4px solid #2e7259;font:14px/1.55 ui-monospace,monospace}
 .desktop{font-size:15px;margin:17px 0 0}
+
+.pt{margin:0;padding:8px 0 12px}

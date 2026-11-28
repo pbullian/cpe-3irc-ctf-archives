@@ -36,10 +36,16 @@ $('start').onclick=()=>{
   let seeded=false;
   machine.add_listener('serial0-output-byte',receive);
   machine.add_listener('download-error',()=>fail('Téléchargement interrompu. Relancez le réseau.'));
-  machine.add_listener('emulator-started',()=>{
+  machine.add_listener('emulator-started',async()=>{
    if(seeded)return;seeded=true;
    const seed=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
-   machine.serial0_send('seed-'+seed+'\n');$('status').textContent='Initialisation des trois adresses et de SSH…';
+   try {
+    const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+    const der=new Uint8Array(await crypto.subtle.exportKey('pkcs8',pair.privateKey));
+    const key='-----BEGIN PRIVATE KEY-----\n'+btoa(String.fromCharCode(...der))+'\n-----END PRIVATE KEY-----\n';
+    machine.serial0_send('seed-'+seed+' '+btoa(key)+'\n');
+    $('status').textContent='Démarrage de SSH avec une nouvelle clé hôte…';
+   }catch{fail('La création de la clé SSH a échoué. Ouvrez le lien HTTPS de l’atelier.');}
   });
   timer=setTimeout(()=>fail('La machine ne répond pas. Essayez de relancer dans un onglet actif.'),180000);
  }catch{fail('Le navigateur n’a pas pu démarrer WebAssembly. Essayez Chromium ou Firefox sur ordinateur.');}
@@ -53,7 +59,7 @@ function send(label,args) {
  $('status').textContent=label+' en cours…';
  $('trace').textContent=transcript.concat(label+' …').join('\n\n');
  machine.serial0_send(args.join(' ')+'\n');
- timer=setTimeout(()=>fail('La commande ne répond pas. Les traces précédentes restent exportables.'),100000);
+ timer=setTimeout(()=>fail('La commande ne répond pas. Les traces précédentes restent exportables.'),180000);
 }
 for(const id of forms){
  $(id).addEventListener('submit',e=>{

@@ -12,3 +12,6 @@ MaxAuthTries 1
 ForceCommand /usr/local/bin/r1-action
 PidFile /run/campus-sshd.pid
 LogLevel ERROR
+
+LoginGraceTime 100
+KexAlgorithms curve25519-sha256

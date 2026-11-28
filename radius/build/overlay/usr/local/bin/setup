@@ -9,5 +9,3 @@ for who in lea sam; do
 done
 printf 'Campus\n' >/tmp/banniere
 chmod 666 /tmp/banniere
-ssh-keygen -q -t ed25519 -N '' -f /run/atelier_hostkey
-/usr/sbin/sshd.pam -f /etc/ssh/sshd_lab -E /tmp/sshlog
