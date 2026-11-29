@@ -4,7 +4,7 @@ Lea supervise le réseau. Elle doit pouvoir lire la bannière du routeur. Sam as
 
 ## 1. Repérez les trois machines
 
-[Téléchargez le kit Docker](https://pbullian.github.io/cpe-3irc-ctf-archives/radius/atelier-docker.zip) et décompressez-le. Avec Docker Compose, construisez et lancez en arrière-plan les services décrits dans `compose.yaml`. Ouvrez un terminal interactif dans chacun des trois conteneurs en choisissant le shell `sh`. La construction initiale nécessite un accès à Internet. [Démarrer des services avec Compose](https://docs.docker.com/reference/cli/docker/compose/up/) · [Ouvrir un terminal dans un service](https://docs.docker.com/reference/cli/docker/compose/exec/)
+[Téléchargez le kit Docker](https://pbullian.github.io/cpe-3irc-ctf-archives/radius/atelier-docker.zip) et décompressez-le. Avec Docker Compose, construisez et lancez en arrière-plan les services décrits dans `compose.yaml`. Ouvrez un terminal interactif dans chacun des trois services du tableau en choisissant le shell `sh`. La construction initiale nécessite un accès à Internet. [Démarrer des services avec Compose](https://docs.docker.com/reference/cli/docker/compose/up/) · [Ouvrir un terminal dans un service](https://docs.docker.com/reference/cli/docker/compose/exec/)
 
 | Conteneur | Votre travail |
 | --- | --- |
@@ -30,9 +30,9 @@ Dans **`/etc/r1/shared.secret`**, inscrivez sur une seule ligne le secret que R1
 
 ## 4. Testez depuis `pc` et observez depuis `aaa`
 
-Ouvrez un deuxième terminal dans `aaa` et lancez l’outil **`observer-radius`**. Passez dans `pc` pour faire vos essais SSH. Le terminal de `aaa` affiche les paquets RADIUS en direct avec `tcpdump`. Revenez dans ce terminal et appuyez sur **Ctrl+C** pour terminer la capture.
+Sur votre ordinateur, ouvrez **[la page de capture](http://localhost:8787)**. Cliquez sur **Démarrer la capture**, puis attendez « Capture en cours ». Laissez la page ouverte pendant vos essais SSH depuis le terminal de `pc`. Les paquets RADIUS capturés par `tcpdump` dans `aaa` apparaissent au fur et à mesure.
 
-**Pour examiner un paquet dans Wireshark (facultatif)**, ouvrez le dossier **`captures`**, à côté de `compose.yaml`, dans l’Explorateur Windows ou le Finder sur Mac. Ouvrez le fichier `.pcap` dans Wireshark, sélectionnez un paquet et dépliez **RADIUS** pour lire ses attributs. Chaque capture crée un nouveau fichier. Utilisez Docker Desktop en mode conteneurs Linux et décompressez le kit dans votre dossier utilisateur, sur un lecteur Windows ou dans votre dossier personnel macOS. [Wireshark pour Windows et macOS](https://www.wireshark.org/download.html) · [Ouvrir une capture](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
+Après votre essai, cliquez sur **Arrêter**, puis sur **Télécharger le .pcap**. Ouvrez ce fichier dans Wireshark et dépliez **RADIUS** dans un paquet pour lire ses attributs. La sortie texte de la page suffit aussi pour travailler. Chaque nouvelle capture crée un fichier distinct dans le dossier `captures` du TP. [Wireshark pour Windows et macOS](https://www.wireshark.org/download.html) · [Ouvrir une capture](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 
 Depuis `pc`, utilisez le client SSH pour vous connecter à `r1` sous l’identité choisie et demander une action distante. R1 reconnaît les deux mots **`lire`** et **`changer`**. Relevez l’empreinte de la clé publique **`/run/atelier_hostkey.pub`** dans `r1` pour vérifier l’identité du serveur lors de la première connexion. [Connexion SSH et action distante](https://man.openbsd.org/ssh) · [Empreinte d’une clé](https://man.openbsd.org/ssh-keygen)
 

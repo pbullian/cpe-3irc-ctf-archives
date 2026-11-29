@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capture RADIUS · Atelier AAA</title><link rel="stylesheet" href="/style.css">
+</head>
+<body><main>
+  <header><p>Atelier AAA / Serveur <code>aaa</code></p><h1>Capture RADIUS</h1>
+  <p>Démarrez la capture, puis faites votre essai SSH depuis le terminal de <code>pc</code>.
+  Arrêtez la capture pour télécharger les paquets et les ouvrir dans Wireshark.</p></header>
+  <section aria-label="Commandes de capture">
+    <div class="tools"><button id="start" disabled>Démarrer la capture</button>
+    <button id="stop" disabled>Arrêter</button>
+    <a id="download" hidden>Télécharger le .pcap</a></div>
+    <p id="status" role="status">Connexion au serveur de capture…</p>
+  </section>
+  <section><h2>Paquets en direct</h2><p class="meta">Sortie de tcpdump sur aaa · eth0 · UDP 1812 et 1813</p>
+  <pre id="trace" tabindex="0" aria-label="Sortie de tcpdump">En attente d’une capture.</pre></section>
+</main><script src="/app.js"></script></body></html>

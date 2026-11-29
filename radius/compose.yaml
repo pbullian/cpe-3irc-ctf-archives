@@ -32,7 +32,19 @@ services:
       - accounting:/var/log/radius
       - ./captures:/captures
 
+  capture:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: capture
+    init: true
+    depends_on: [aaa]
+    networks: [campus, desktop]
+    ports:
+      - "127.0.0.1:${RADIUS_CAPTURE_PORT:-8787}:8080"
+
 networks:
+  desktop: {}
   campus:
     internal: true
 
