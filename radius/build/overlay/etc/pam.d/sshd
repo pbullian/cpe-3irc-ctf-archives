@@ -1,5 +1,0 @@
-auth required pam_exec.so quiet expose_authtok /usr/local/bin/radius-login
-auth required pam_permit.so
-account required pam_permit.so
-session required pam_permit.so
-session optional pam_exec.so quiet /usr/local/bin/ssh-account

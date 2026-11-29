@@ -1,7 +1,0 @@
-#!/bin/sh
-role=$(cat "/run/role-$(id -un)") || exit 1
-case "$SSH_ORIGINAL_COMMAND" in
- lire) printf 'R1 | bannière : '; cat /tmp/banniere ;;
- changer) if [ "$role" = admin ]; then echo 'Maintenance réseau' >/tmp/banniere; echo 'R1 | bannière modifiée'; else echo 'R1 | action refusée pour ce profil'; exit 3; fi ;;
- *) exit 2;;
-esac

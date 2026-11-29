@@ -1,6 +1,0 @@
-#!/bin/sh
-case "$PAM_TYPE" in
- open_session) id=$(cat /proc/sys/kernel/random/uuid|cut -c1-10); echo "$id" >"/run/session-$PAM_USER"; /usr/local/bin/acct "$PAM_USER" Start "$id" ;;
- close_session) if [ -f "/run/session-$PAM_USER" ]; then /usr/local/bin/acct "$PAM_USER" Stop "$(cat "/run/session-$PAM_USER")"; rm -f "/run/session-$PAM_USER"; fi ;;
-esac
-exit 0
