@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qui peut modifier le routeur ? · Atelier RADIUS</title><link rel="stylesheet" href="/lab.css"></head>
+<body><header><div class="wrap"><p class="course">CPE Lyon · 3IRC · Atelier AAA</p>
+<h1>Qui peut modifier le routeur&nbsp;?</h1><p>Lea doit pouvoir consulter la bannière du routeur. Sam doit aussi pouvoir la modifier. Configurez ces droits, puis utilisez vos propres paquets pour expliquer où chaque décision est prise.</p></div></header>
+<main class="wrap"><section aria-label="Réseau de l’atelier"><div class="topo">
+<div><small>PC · 127.0.0.20</small><b>Poste des agents</b></div><span>SSH →</span>
+<div><small>R1 · 127.0.0.1</small><b>Routeur</b></div><span>RADIUS ⇄</span>
+<div><small>AAA · 127.0.0.10</small><b>FreeRADIUS</b></div></div>
+<p>Le PC ouvre une connexion SSH sur R1. R1 est le <em>client RADIUS</em> car c’est lui qui interroge AAA. Ces trois adresses appartiennent à votre conteneur.</p></section>
+<section><h2>1. Faites communiquer R1 et AAA</h2>
+<p>Choisissez un secret partagé pour que les deux équipements se reconnaissent et un mot de passe fictif par personne. Utilisez des lettres et chiffres, ainsi que les signes point, tiret et soulignement. Commencez par une lettre ou un chiffre.</p>
+<form id="server"><fieldset><legend>Sur le serveur AAA</legend>
+<div class="pair"><label>Adresse du client RADIUS<input name="nas" required placeholder="Voir le schéma"></label><label>Secret partagé (8 caractères minimum)<input type="password" required minlength="8" maxlength="48" name="secret" autocomplete="new-password"></label></div>
+<div class="pair"><label>Mot de passe de Lea (6 caractères minimum)<input type="password" required minlength="6" maxlength="48" name="lea" autocomplete="new-password"></label><label>Profil de Lea<select required name="roleLea"><option value="">Choisir</option><option value="lecture">Lecture</option><option value="admin">Administration</option></select></label></div>
+<div class="pair"><label>Mot de passe de Sam (6 caractères minimum)<input type="password" required minlength="6" maxlength="48" name="sam" autocomplete="new-password"></label><label>Profil de Sam<select required name="roleSam"><option value="">Choisir</option><option value="lecture">Lecture</option><option value="admin">Administration</option></select></label></div>
+<button>Appliquer sur AAA</button></fieldset><output id="server-result"></output></form>
+<form id="router"><fieldset><legend>Sur le routeur R1</legend>
+<div class="pair"><label>Adresse du serveur AAA<input required name="server" placeholder="Voir le schéma"></label><label>Secret partagé sur R1<input type="password" required minlength="8" maxlength="48" name="secret" autocomplete="off"></label></div>
+<div class="pair"><label>Port UDP d’authentification<input required name="auth" value="1812"></label><label>Port UDP de comptabilité<input required name="acct" value="1813"></label></div>
+<button>Appliquer sur R1</button></fieldset><output id="router-result"></output></form></section>
+<section><h2>2. Tentez une action depuis le PC</h2><p>Avant chaque essai, notez deux prédictions. La connexion va-t-elle réussir&nbsp;? R1 va-t-il accepter l’action&nbsp;?</p>
+<form id="login"><fieldset><legend>Connexion SSH</legend><div class="pair"><label>Compte<select name="user"><option>lea</option><option>sam</option></select></label>
+<label>Mot de passe présenté<input type="password" required name="pass" maxlength="48" autocomplete="off"></label></div>
+<label>Action sur R1<select name="action"><option value="lire">Lire la bannière</option><option value="changer">Modifier la bannière</option></select></label>
+<button>Tester et capturer les paquets</button></fieldset><output id="login-result" aria-live="polite"></output></form>
+<h3>Paquets RADIUS du dernier essai</h3><p>Cliquez sur un paquet pour lire ses attributs. Repérez les ports, le sens de circulation et l’identifiant commun à une requête et à sa réponse.</p><div id="packets" aria-live="polite">En attente d’un premier essai.</div>
+<div class="toolbar"><button id="journal">Consulter le journal de comptabilité</button><button id="export" disabled>Exporter mes essais (.txt)</button></div><pre id="journal-result" hidden></pre></section>
+<section><h2>3. Enquêtez avec vos traces</h2><ol>
+<li>Avec les bons mots de passe, faites lire la bannière à Lea, puis tentez de la modifier avec Lea et avec Sam. Relevez, pour chaque essai, la réponse du serveur et le résultat de l’action sur R1.</li>
+<li>Refaites un essai avec un mauvais mot de passe. Puis remettez le bon mot de passe et changez uniquement le secret partagé sur R1. Qu’observe-t-on sur le réseau dans chaque cas&nbsp;? Rétablissez la configuration.</li>
+<li>Ouvrez le journal de comptabilité. Rapprochez le début et la fin d’une session. Le journal seul suffit-il à prouver que la bannière a été modifiée&nbsp;? Quelle autre observation pouvez-vous produire&nbsp;?</li>
+</ol><p><b>À rendre</b> — vos prédictions, un extrait de vos propres échanges annoté avec les trois A, et une explication de la différence entre un refus de connexion et un refus d’action. Citez les identifiants de vos paquets et de votre session.</p></section></main>
+<script src="/ui.js"></script></body></html>

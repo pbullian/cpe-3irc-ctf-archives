@@ -1,0 +1,8 @@
+services:
+  atelier:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    init: true
+    ports:
+      - "127.0.0.1:${ATELIER_PORT:-8787}:8080"
