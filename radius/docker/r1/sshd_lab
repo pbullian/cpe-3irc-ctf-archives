@@ -1,0 +1,16 @@
+HostKey /run/atelier_hostkey
+UsePAM yes
+KbdInteractiveAuthentication yes
+PasswordAuthentication no
+PubkeyAuthentication no
+PermitRootLogin no
+AllowUsers lea sam
+DisableForwarding yes
+PermitTTY no
+MaxAuthTries 1
+ForceCommand /usr/local/bin/r1-action
+PidFile /run/campus-sshd.pid
+LogLevel ERROR
+
+LoginGraceTime 100
+KexAlgorithms curve25519-sha256

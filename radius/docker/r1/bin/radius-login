@@ -1,0 +1,13 @@
+#!/bin/sh
+. /usr/local/bin/radius-settings
+case "$PAM_USER" in lea|sam) ;; *) exit 1;; esac
+password=$(tr -d '\000')
+case "$password" in ''|*[!a-zA-Z0-9_.-]*) exit 1;; esac
+response=$(printf 'User-Name = "%s"\nUser-Password = "%s"\nNAS-IP-Address = %s\nMessage-Authenticator = 0x00\n' \
+    "$PAM_USER" "$password" "$nas_ip" | radclient -x -b -r 1 -t 2 -S /etc/r1/shared.secret "$server:$auth_port" auth 2>&1)
+if ! printf '%s\n' "$response" | grep -q 'Received Access-Accept'; then
+    exit 1
+fi
+role=$(printf '%s\n' "$response" | sed -n 's/^[[:space:]]*Filter-Id = "\([^"]*\)".*/\1/p' | tail -1)
+case "$role" in lecture|admin) ;; *) exit 1;; esac
+printf '%s\n' "$role" > "/run/role-$PAM_USER"

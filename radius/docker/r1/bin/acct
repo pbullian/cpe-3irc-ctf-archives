@@ -1,0 +1,4 @@
+#!/bin/sh
+. /usr/local/bin/radius-settings
+printf 'User-Name = "%s"\nNAS-IP-Address = %s\nAcct-Status-Type = %s\nAcct-Session-Id = "%s"\n' \
+    "$1" "$nas_ip" "$2" "$3" | radclient -r 1 -t 2 -S /etc/r1/shared.secret "$server:$acct_port" acct >/dev/null

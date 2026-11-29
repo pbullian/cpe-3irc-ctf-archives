@@ -1,7 +1,7 @@
-# 3IRC · Atelier RADIUS du campus
+# 3IRC · Atelier AAA en conteneurs
 
-[Ouvrir l’atelier de configuration dans le navigateur](https://pbullian.github.io/cpe-3irc-ctf-archives/radius/) · [Télécharger Cisco Packet Tracer](https://www.netacad.com/resources/lab-downloads) · [TP Packet Tracer d’origine, eCampus](https://archive.e-campus.cpe.fr/mod/resource/view.php?id=36503)
+Configurez FreeRADIUS depuis le terminal du serveur, raccordez le routeur et testez les droits de deux agents depuis le poste client. Le sujet donne les noms des fichiers et les références pour construire et vérifier votre configuration.
 
-Configurez les deux extrémités du dialogue RADIUS, testez une connexion SSH, vérifiez les droits de deux agents et rapprochez les traces de début et de fin de session. Le navigateur exécute Linux, FreeRADIUS et OpenSSH dans l’émulateur v86. La page explique le scénario, les manipulations et le rendu attendu.
+[Lire le sujet étudiant](radius/README-docker.md) · [Télécharger le kit Docker](https://pbullian.github.io/cpe-3irc-ctf-archives/radius/atelier-docker.zip)
 
-[Enquête documentaire précédente : Le dossier des finances](https://pbullian.github.io/cpe-3irc-ctf-archives/enquete/)
+[TP Packet Tracer d’origine sur eCampus](https://archive.e-campus.cpe.fr/mod/resource/view.php?id=36503) · [Enquête documentaire précédente](https://pbullian.github.io/cpe-3irc-ctf-archives/enquete/)

@@ -1,8 +1,41 @@
 services:
-  atelier:
+  pc:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      target: pc
+    hostname: pc
     init: true
-    ports:
-      - "127.0.0.1:${ATELIER_PORT:-8787}:8080"
+    networks: [campus]
+
+  r1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: r1
+    hostname: r1
+    init: true
+    networks: [campus]
+    volumes:
+      - r1-config:/etc/r1
+
+  aaa:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: aaa
+    hostname: aaa
+    init: true
+    networks: [campus]
+    volumes:
+      - aaa-config:/etc/atelier
+      - accounting:/var/log/radius
+
+networks:
+  campus:
+    internal: true
+
+volumes:
+  r1-config:
+  aaa-config:
+  accounting:

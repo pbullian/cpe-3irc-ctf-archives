@@ -1,0 +1,13 @@
+# Shared by the SSH authentication and accounting hooks.
+setting() {
+    awk -F= -v key="$1" '$1 == key {print $2; exit}' /etc/r1/radius.conf
+}
+server=$(setting server)
+auth_port=$(setting auth_port)
+acct_port=$(setting acct_port)
+nas_ip=$(ip -o -4 addr show dev eth0 | awk '{split($4, a, "/"); print a[1]; exit}')
+[ -n "$server" ] && [ -n "$nas_ip" ] && [ -s /etc/r1/shared.secret ] || exit 1
+for port in "$auth_port" "$acct_port"; do
+    case "$port" in ''|*[!0-9]*) exit 1;; esac
+    [ "$port" -gt 0 ] && [ "$port" -le 65535 ] || exit 1
+done

@@ -1,14 +1,21 @@
-FROM alpine:3.22
-RUN apk add --no-cache python3 freeradius freeradius-utils openssh-server-pam openssh-client-default sshpass linux-pam
-COPY build/overlay/etc/atelier/ /etc/atelier/
-COPY build/overlay/etc/ssh/sshd_lab /etc/ssh/sshd_lab
-COPY build/overlay/etc/pam.d/sshd /etc/pam.d/sshd
-COPY build/overlay/usr/local/bin/ /usr/local/bin/
-# Linux routes the entire 127/8 block locally without interface changes.
-RUN sed -i 's/192\.0\.2\./127.0.0./g' /etc/atelier/radiusd.conf /etc/ssh/sshd_lab /usr/local/bin/course /usr/local/bin/acct /usr/local/bin/radius-login /usr/local/bin/pc \
-    && rm /usr/local/bin/setup \
-    && chmod 755 /usr/local/bin/* \
+FROM alpine:3.22 AS base
+RUN apk add --no-cache nano iproute2
+CMD ["sleep", "infinity"]
+
+FROM base AS pc
+RUN apk add --no-cache openssh-client-default
+
+FROM base AS aaa
+RUN apk add --no-cache freeradius tcpdump
+COPY docker/aaa/ /etc/atelier/
+RUN chmod 600 /etc/atelier/clients.conf /etc/atelier/users && mkdir -p /var/log/radius
+
+FROM base AS r1
+RUN apk add --no-cache freeradius-utils openssh-server-pam linux-pam \
     && adduser -D lea && adduser -D sam
-WORKDIR /opt/atelier
-COPY docker/entrypoint.sh docker/server.py docker/packets.py docker/index.html docker/ui.js lab.css ./
-ENTRYPOINT ["/bin/sh", "entrypoint.sh"]
+COPY docker/r1/radius.conf docker/r1/shared.secret /etc/r1/
+COPY docker/r1/sshd_lab /etc/ssh/sshd_lab
+COPY docker/r1/sshd.pam /etc/pam.d/sshd
+COPY docker/r1/bin/ /usr/local/bin/
+RUN chmod 600 /etc/r1/shared.secret && chmod 755 /usr/local/bin/*
+CMD ["/usr/local/bin/start-router"]

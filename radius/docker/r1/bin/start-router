@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+mkdir -p /run/sshd
+if [ ! -f /run/atelier_hostkey ]; then
+    ssh-keygen -q -t ed25519 -N '' -f /run/atelier_hostkey
+fi
+for user in lea sam; do
+    printf '%s:%s\n' "$user" "$(cat /proc/sys/kernel/random/uuid)" | chpasswd
+done
+if [ ! -f /tmp/banniere ]; then
+    printf 'Campus\n' > /tmp/banniere
+fi
+chmod 666 /tmp/banniere
+exec /usr/sbin/sshd.pam -D -e -f /etc/ssh/sshd_lab
