@@ -30,6 +30,7 @@ services:
     volumes:
       - aaa-config:/etc/atelier
       - accounting:/var/log/radius
+      - ./captures:/captures
 
 networks:
   campus:

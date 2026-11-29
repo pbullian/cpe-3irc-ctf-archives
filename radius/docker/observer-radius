@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+capture="/captures/radius-$(date -u +%Y%m%d-%H%M%S)-$(cut -c1-8 /proc/sys/kernel/random/uuid).pcap"
+printf 'Capture en direct. Ctrl+C pour terminer. Fichier du TP : captures/%s\n' "${capture##*/}"
+exec tcpdump -p -i eth0 -nn -K -v -l --immediate-mode -U --print -s 0 -w "$capture" 'udp port 1812 or udp port 1813'

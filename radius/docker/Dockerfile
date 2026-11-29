@@ -7,6 +7,7 @@ RUN apk add --no-cache openssh-client-default
 
 FROM base AS aaa
 RUN apk add --no-cache freeradius tcpdump
+COPY --chmod=755 docker/observer-radius /usr/local/bin/observer-radius
 COPY docker/aaa/ /etc/atelier/
 RUN chmod 600 /etc/atelier/clients.conf /etc/atelier/users && mkdir -p /var/log/radius
 
